@@ -57,7 +57,7 @@ if saldo_min_saque:
     falta = max(saldo_min_saque - saldo_acumulado, 0)
     if falta > 0:
         st.progress(
-            min(saldo_acumulado / saldo_min_saque, 1.0),
+            max(0.0, min(saldo_acumulado / saldo_min_saque, 1.0)),
             text=f"Faltam {fmt_brl(falta)} para atingir o saldo mínimo de saque ({fmt_brl(saldo_min_saque)}).",
         )
     else:
