@@ -149,6 +149,13 @@ if not resultados.empty:
             f"resultado do ciclo, mesmo se ele fechasse agora. Acumulado do ciclo até aqui: "
             f"{fmt_brl(soma_ciclo_atual)} — esse teto sobe conforme o ciclo acumula resultado."
         )
+    else:
+        st.warning(
+            f"🎯 **Regra de Consistência 30% (cláusula 5.9):** o acumulado do ciclo até aqui está "
+            f"negativo ({fmt_brl(soma_ciclo_atual)}), então não existe um teto de cautela calculável "
+            f"agora — a fórmula (3/7 × acumulado anterior) só vale quando esse acumulado é positivo. "
+            f"Assim que o ciclo voltar a ficar positivo, o teto volta a aparecer aqui."
+        )
 
     mc1, mc2, mc3 = st.columns(3)
     mc1.markdown(mini_card("Melhor dia", fmt_brl(melhor_dia), ""), unsafe_allow_html=True)
